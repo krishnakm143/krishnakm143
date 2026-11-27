@@ -1,0 +1,224 @@
+<title>Udit Mishra · AI Engineer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Generative AI Engineer building LLM agents, RAG systems and production ML.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column framed like an agent trace; projects are "spans" with domain, stack and a measured metric. */
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --fg: #14161c; --muted: #5b6272; --line: #dfe2e8;
+  --accent: #2b59c3; --accent-soft: #e6ecfa; --metric: #a3620c;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1115; --surface: #161922; --fg: #e6e8ee; --muted: #9aa1b2; --line: #272b36;
+  --accent: #86a6ff; --accent-soft: #1c2438; --metric: #f0b35a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1115; --surface: #161922; --fg: #e6e8ee; --muted: #9aa1b2; --line: #272b36;
+  --accent: #86a6ff; --accent-soft: #1c2438; --metric: #f0b35a; color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 56px 80px; display: grid; gap: 72px }
+a { color: var(--accent); text-underline-offset: 3px }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0 }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted) }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center }
+.hero h1 { font-size: clamp(40px, 7vw, 68px); line-height: 1; letter-spacing: -.02em; margin-top: 14px }
+.hero .role { font-size: 20px; color: var(--muted); margin: 16px 0 0; max-width: 34ch }
+.hero .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px }
+.btn { font: 500 14px var(--body); padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line);
+  color: var(--fg); background: var(--surface); text-decoration: none }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg) }
+.trace { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px;
+  font: 13px/1.5 var(--mono); min-width: 0; overflow-x: auto }
+.trace .head { display: flex; justify-content: space-between; color: var(--muted); margin-bottom: 12px; gap: 12px }
+.span { display: grid; grid-template-columns: 110px 1fr 56px; align-items: center; gap: 10px; padding: 5px 0 }
+.span .bar { height: 8px; border-radius: 4px; background: var(--accent); opacity: .85 }
+.span .t { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums }
+.span.eval .bar { background: var(--metric) }
+
+/* sections */
+section > header { display: grid; gap: 8px; margin-bottom: 24px }
+section h2 { font-size: 32px; letter-spacing: -.01em }
+.lede { color: var(--muted); max-width: 62ch; margin: 0 }
+
+/* filter + projects */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px }
+.chip { font: 500 13px var(--body); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
+  background: transparent; color: var(--muted); cursor: pointer }
+.chip[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent) }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px;
+  display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 10px; min-width: 0 }
+.card .domain { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent) }
+.card h3 { font-size: 20px }
+.card p { margin: 0; color: var(--muted); font-size: 14.5px }
+.metric { display: flex; align-items: baseline; gap: 8px; border-top: 1px dashed var(--line); padding-top: 10px }
+.metric b { font: 500 22px var(--mono); color: var(--metric); font-variant-numeric: tabular-nums }
+.metric span { font-size: 13px; color: var(--muted) }
+.stack { display: flex; flex-wrap: wrap; gap: 6px }
+.stack span { font: 12px var(--mono); padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--fg) }
+.card a.repo { font: 500 13px var(--mono) }
+
+/* experience */
+.timeline { display: grid; gap: 0; border-left: 2px solid var(--line); margin-left: 6px }
+.job { position: relative; padding: 0 0 28px 24px }
+.job::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--accent) }
+.job .when { font: 12px var(--mono); color: var(--muted) }
+.job h3 { font-size: 19px; margin: 2px 0 6px }
+.job ul { margin: 0; padding-left: 18px; color: var(--muted); max-width: 70ch }
+
+/* skills */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px }
+.skills h3 { font: 500 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px }
+.skills p { margin: 0 }
+
+footer { border-top: 1px solid var(--line); padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 14px }
+.mail { font-family: var(--mono); user-select: all; color: var(--fg) }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr }
+  .wrap { padding-block: 32px 56px; gap: 56px }
+  .span { grid-template-columns: 90px 1fr 48px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .span .bar { transform-origin: left; animation: grow .7s cubic-bezier(.2,.7,.2,1) both }
+  @keyframes grow { from { transform: scaleX(.15) } }
+}
+</style>
+
+<div class="wrap">
+  <section class="hero" aria-label="Introduction">
+    <div>
+      <div class="eyebrow">Generative AI Engineer · Vadodara, India</div>
+      <h1>Udit Mishra</h1>
+      <p class="role">I build LLM agents, RAG systems and production ML. Every model call ships with tracing, a typed fallback and an eval.</p>
+      <div class="links">
+        <a class="btn primary" href="#projects">See projects</a>
+        <a class="btn" id="gh-link" href="https://github.com/krishnakm143">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/udit-mishra-89714818a">LinkedIn</a>
+        <a class="btn" href="https://pypi.org/project/ai-gateway">Ai_Gateway on PyPI</a>
+      </div>
+    </div>
+    <div class="trace" aria-label="Example agent trace">
+      <div class="head"><span>trace · claim CLM-017</span><span>412 ms</span></div>
+      <div class="span"><span>classify</span><div class="bar" style="width:18%"></div><span class="t">31ms</span></div>
+      <div class="span"><span>retrieve</span><div class="bar" style="width:34%"></div><span class="t">58ms</span></div>
+      <div class="span"><span>extract</span><div class="bar" style="width:92%"></div><span class="t">164ms</span></div>
+      <div class="span"><span>policy_check</span><div class="bar" style="width:22%"></div><span class="t">37ms</span></div>
+      <div class="span"><span>decide</span><div class="bar" style="width:46%"></div><span class="t">81ms</span></div>
+      <div class="span eval"><span>eval.judge</span><div class="bar" style="width:24%"></div><span class="t">41ms</span></div>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-h">
+    <header>
+      <div class="eyebrow">Open source · 12 repositories</div>
+      <h2 id="projects-h">Projects</h2>
+      <p class="lede">Each repo runs end to end offline, with tests, Docker, CI and an evaluation script whose numbers are in its README. Set an API key and the LLM steps switch to Claude.</p>
+    </header>
+    <div class="filters" role="group" aria-label="Filter by area" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section aria-labelledby="exp-h">
+    <header><div class="eyebrow">Experience</div><h2 id="exp-h">Where I've shipped</h2></header>
+    <div class="timeline">
+      <div class="job"><div class="when">Oct 2026 – present</div><h3>AI Engineer · Reyna Solutions</h3>
+        <ul><li>Own the LangGraph agent runtime, MCP tool layer, memory and recommendation logic for Mori AI, an AI longevity companion.</li>
+        <li>Event-driven backend: transactional outbox, Kafka/NATS projectors, Postgres read models. Every tool call writes a row and an event atomically.</li>
+        <li>Guardrails, schema-validated tool gateway, LangSmith tracing and evals.</li></ul></div>
+      <div class="job"><div class="when">Feb 2024 – Sep 2026</div><h3>AI Engineer · WebbyButter Technologies</h3>
+        <ul><li>Multi-agent LLM pipelines with LangGraph across 7+ model providers in production.</li>
+        <li>RAG and ML features for PharmaSuper.ai and Evenuefy: retrieval pipelines, APIs, deployments.</li>
+        <li>Published Ai_Gateway on PyPI: fallback routing, latency tracking, response quality scoring.</li></ul></div>
+      <div class="job"><div class="when">Aug 2023 – Feb 2024</div><h3>Software Engineer · WebbyButter Technologies</h3>
+        <ul><li>JWT-secured REST APIs with Alembic migrations on PostgreSQL; GitHub CI/CD to Docker and VMs.</li></ul></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="skills-h">
+    <header><div class="eyebrow">Toolbox</div><h2 id="skills-h">Skills</h2></header>
+    <div class="skills">
+      <div><h3>Agents &amp; LLMs</h3><p>LangGraph, LangChain, LlamaIndex, MCP, tool calling, structured outputs, Claude, OpenAI, Gemini, Ollama</p></div>
+      <div><h3>Retrieval</h3><p>Hybrid search, BM25, embeddings, re-ranking, GraphRAG, Qdrant, FAISS, pgvector, Neo4j</p></div>
+      <div><h3>ML &amp; evaluation</h3><p>scikit-learn, gradient boosting, time series, calibration, drift (PSI), LLM-as-judge, regression gates</p></div>
+      <div><h3>Platform</h3><p>FastAPI, async Python, PostgreSQL, Redis, Kafka/NATS, Docker Compose, GitHub Actions, LangSmith</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Udit Mishra · MCA (SVIT, 2027) · BCA (Parul University)</span>
+    <span>Contact: <span class="mail">krshnac818@gmail.com</span></span>
+  </footer>
+</div>
+
+<script>
+const GITHUB_USER = "krishnakm143";
+const PROJECTS = [
+  { repo: "ask-udit", name: "Ask Udit", area: "AI agents",
+    pitch: "My own AI agent: a LangGraph assistant that answers recruiters from a knowledge base of my real work, scores job-description fit and passes messages to me.",
+    stack: ["LangGraph", "Claude tool use", "SSE streaming", "Render"], metric: ["39/39", "eval cases incl. injection and salary deflection"] },
+  { repo: "finagent-research", name: "FinAgent Research", area: "Finance",
+    pitch: "LangGraph equity research: a planner fans out to fundamentals, risk and news analysts in parallel; a critic sends unsupported claims back for revision.",
+    stack: ["LangGraph", "DCF + ratio tools", "checkpointing"], metric: ["164/164", "numeric claims traced to a tool output"] },
+  { repo: "claimflow-docai", name: "ClaimFlow", area: "Insurance",
+    pitch: "Agentic claim processing: classifies and extracts documents, cross-checks policy terms, scores fraud signals and pauses for a human on escalations.",
+    stack: ["LangGraph interrupts", "scikit-learn", "IsolationForest"], metric: ["98.9%", "field extraction accuracy, 41 ms per claim"] },
+  { repo: "clinical-trial-matcher", name: "TrialMatch", area: "Healthcare",
+    pitch: "Matches clinical notes to trials with hybrid BM25 + dense retrieval and criterion-by-criterion LLM verdicts with evidence.",
+    stack: ["RRF hybrid search", "Claude structured outputs", "FastAPI"], metric: ["0", "unsafe recommendations on the labelled cohort"] },
+  { repo: "pr-sentinel", name: "PR Sentinel", area: "Developer tools",
+    pitch: "AI pull-request reviewer: AST analysis on changed lines, an LLM pass that confirms or rejects, and inline GitHub comments.",
+    stack: ["LangGraph", "Python AST", "SARIF", "GitHub Action"], metric: ["0.90", "F1 on a 27-diff labelled benchmark"] },
+  { repo: "evalforge", name: "EvalForge", area: "LLMOps",
+    pitch: "Regression tests for LLM apps: YAML suites, deterministic checks plus LLM-as-judge, bootstrap confidence intervals and a CI gate.",
+    stack: ["asyncio runner", "LLM-as-judge", "GitHub Action"], metric: ["16/16", "planted regressions caught"] },
+  { repo: "contract-guard", name: "ContractGuard", area: "Legal",
+    pitch: "Contract review: splits clauses, classifies them, scores risk against a YAML playbook and drafts redlines for risky terms.",
+    stack: ["LangGraph", "TF-IDF + LogReg", "playbook rules"], metric: ["96.8%", "clause accuracy on unseen templates"] },
+  { repo: "promptshield", name: "PromptShield", area: "AI security",
+    pitch: "Guardrail firewall for LLM apps: layered prompt-injection and jailbreak detection, PII redaction and output leak scanning.",
+    stack: ["n-gram classifier", "signature rules", "FastAPI proxy"], metric: ["0%", "false blocks; 90.5% of attacks blocked"] },
+  { repo: "socratic-tutor", name: "Socratic Tutor", area: "Education",
+    pitch: "Adaptive tutor that teaches by asking: Bayesian Knowledge Tracing picks the next skill and a hint ladder never gives the answer away.",
+    stack: ["LangGraph", "BKT", "sandboxed grading"], metric: ["44%", "fewer questions to mastery than a fixed curriculum"] },
+  { repo: "fraudshield-ml", name: "FraudShield", area: "Fintech ML",
+    pitch: "Real-time card fraud scoring with point-in-time velocity features, calibrated gradient boosting, cost-based alert thresholds and drift monitoring.",
+    stack: ["HistGradientBoosting", "calibration", "PSI drift"], metric: ["0.92", "PR-AUC; 94.5% recall at 1% false-positive rate"] },
+  { repo: "graphrag-scholar", name: "GraphRAG Scholar", area: "Research",
+    pitch: "Knowledge-graph RAG over research papers: entity resolution, k-hop path retrieval and a loop that re-checks every citation.",
+    stack: ["LangGraph", "property graph", "Neo4j export"], metric: ["1.00 vs 0.38", "multi-hop accuracy vs vector-only RAG"] },
+  { repo: "supplychain-copilot", name: "Supply Chain Copilot", area: "Retail",
+    pitch: "Demand forecasting with P10/P50/P90 quantiles, reorder plans from those quantiles, and a LangGraph analyst that answers with numbers the tools computed.",
+    stack: ["LangGraph", "gradient boosting", "Holt-Winters"], metric: ["0.80", "MASE, vs 1.14 for seasonal naive"] },
+];
+const gh = document.getElementById("gh-link");
+const grid = document.getElementById("grid"), filters = document.getElementById("filters");
+const areas = ["All", ...new Set(PROJECTS.map(p => p.area))];
+let active = "All";
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function render() {
+  grid.replaceChildren(...PROJECTS.filter(p => active === "All" || p.area === active).map(p => {
+    const c = el("article", "card");
+    c.append(el("div", "domain", p.area), el("h3", null, p.name), el("p", null, p.pitch));
+    const m = el("div", "metric"); m.append(el("b", null, p.metric[0]), el("span", null, p.metric[1]));
+    const s = el("div", "stack"); p.stack.forEach(t => s.append(el("span", null, t)));
+    const a = el("a", "repo", "github/" + p.repo + " →"); a.href = `https://github.com/${GITHUB_USER}/${p.repo}`;
+    c.append(s, m, a); return c;
+  }));
+  filters.replaceChildren(...areas.map(a => {
+    const b = el("button", "chip", a); b.type = "button"; b.setAttribute("aria-pressed", a === active);
+    b.onclick = () => { active = a; render(); }; return b;
+  }));
+}
+render();
+</script>
