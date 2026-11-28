@@ -105,7 +105,6 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; display: flex; fl
         <a class="btn primary" href="#projects">See projects</a>
         <a class="btn" id="gh-link" href="https://github.com/krishnakm143">GitHub</a>
         <a class="btn" href="https://linkedin.com/in/udit-mishra-89714818a">LinkedIn</a>
-        <a class="btn" href="https://pypi.org/project/ai-gateway">Ai_Gateway on PyPI</a>
       </div>
     </div>
     <div class="trace" aria-label="Example agent trace">
@@ -123,7 +122,7 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; display: flex; fl
     <header>
       <div class="eyebrow">Open source · 12 repositories</div>
       <h2 id="projects-h">Projects</h2>
-      <p class="lede">Each repo runs end to end offline, with tests, Docker, CI and an evaluation script whose numbers are in its README. Set an API key and the LLM steps switch to Claude.</p>
+      <p class="lede">Each repo runs end to end offline, with tests, a Dockerfile and an evaluation script. Set a Groq or Anthropic API key and the LLM steps switch on. Metrics are measured on synthetic patients and data written for these projects.</p>
     </header>
     <div class="filters" role="group" aria-label="Filter by area" id="filters"></div>
     <div class="grid" id="grid"></div>
@@ -138,8 +137,7 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; display: flex; fl
         <li>Guardrails, schema-validated tool gateway, LangSmith tracing and evals.</li></ul></div>
       <div class="job"><div class="when">Feb 2024 – Sep 2026</div><h3>AI Engineer · WebbyButter Technologies</h3>
         <ul><li>Multi-agent LLM pipelines with LangGraph across 7+ model providers in production.</li>
-        <li>RAG and ML features for PharmaSuper.ai and Evenuefy: retrieval pipelines, APIs, deployments.</li>
-        <li>Published Ai_Gateway on PyPI: fallback routing, latency tracking, response quality scoring.</li></ul></div>
+        <li>RAG and ML features for PharmaSuper.ai and Evenuefy: retrieval pipelines, APIs, deployments.</li></ul></div>
       <div class="job"><div class="when">Aug 2023 – Feb 2024</div><h3>Software Engineer · WebbyButter Technologies</h3>
         <ul><li>JWT-secured REST APIs with Alembic migrations on PostgreSQL; GitHub CI/CD to Docker and VMs.</li></ul></div>
     </div>
@@ -166,7 +164,7 @@ const GITHUB_USER = "krishnakm143";
 const PROJECTS = [
   { repo: "ask-udit", name: "Ask Udit", area: "AI agents",
     pitch: "My own AI agent: a LangGraph assistant that answers recruiters from a knowledge base of my real work, scores job-description fit and passes messages to me.",
-    stack: ["LangGraph", "Claude tool use", "SSE streaming", "Render"], metric: ["39/39", "eval cases incl. injection and salary deflection"] },
+    stack: ["LangGraph", "Tool calling", "SSE streaming", "Render"], metric: ["39/39", "eval cases incl. injection and salary deflection"] },
   { repo: "finagent-research", name: "FinAgent Research", area: "Finance",
     pitch: "LangGraph equity research: a planner fans out to fundamentals, risk and news analysts in parallel; a critic sends unsupported claims back for revision.",
     stack: ["LangGraph", "DCF + ratio tools", "checkpointing"], metric: ["164/164", "numeric claims traced to a tool output"] },
@@ -175,7 +173,7 @@ const PROJECTS = [
     stack: ["LangGraph interrupts", "scikit-learn", "IsolationForest"], metric: ["98.9%", "field extraction accuracy, 41 ms per claim"] },
   { repo: "clinical-trial-matcher", name: "TrialMatch", area: "Healthcare",
     pitch: "Matches clinical notes to trials with hybrid BM25 + dense retrieval and criterion-by-criterion LLM verdicts with evidence.",
-    stack: ["RRF hybrid search", "Claude structured outputs", "FastAPI"], metric: ["0", "unsafe recommendations on the labelled cohort"] },
+    stack: ["RRF hybrid search", "Structured outputs", "FastAPI"], metric: ["15%", "unsafe recommendations on held-out notes (31% without safety gates)"] },
   { repo: "pr-sentinel", name: "PR Sentinel", area: "Developer tools",
     pitch: "AI pull-request reviewer: AST analysis on changed lines, an LLM pass that confirms or rejects, and inline GitHub comments.",
     stack: ["LangGraph", "Python AST", "SARIF", "GitHub Action"], metric: ["0.90", "F1 on a 27-diff labelled benchmark"] },
