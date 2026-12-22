@@ -82,6 +82,8 @@ I build LLM systems that hold up in production: **LangGraph** workflows, **hybri
 
 | Project | Domain | Measured |
 |---|---|---|
+| [**AgentFlow Studio**](https://github.com/krishnakm143/agentflow-studio) · [live](https://agentflow-studio-mu.vercel.app) | Multi-agent UI | LangGraph supervisor streamed over SSE into an animated graph, replay and human approval |
+| [**SemanticLens**](https://github.com/krishnakm143/semantic-lens) · [live](https://semantic-lens-virid.vercel.app) | Hybrid RAG | BM25 + dense + RRF + re-rank, animated re-ranking, measured eval gate in CI |
 | [**CareLoop**](https://github.com/krishnakm143/careloop) | Healthcare agents | supervisor + 5 LangGraph agents, clinician approval, pgvector memory, MCP |
 | [**GraphRAG Scholar**](https://github.com/krishnakm143/graphrag-scholar) | GraphRAG | multi-hop QA with entity resolution and citation-verification loop |
 | [**Supply Chain Copilot**](https://github.com/krishnakm143/supplychain-copilot) | Forecasting + agent | P10/P50/P90 forecasts, inventory policy, Shapley drivers |
