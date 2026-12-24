@@ -20,6 +20,14 @@ I build LLM systems that hold up in production: **LangGraph** workflows, **hybri
 
 🔭 **Now:** AI Engineer at **Reyna Solutions**. I own the LangGraph agent runtime, the MCP tool layer and the event-driven backend (outbox → Kafka/NATS → Postgres read models) for *Mori AI*, an AI longevity companion.
 
+### 🏥 Flagship: CareLoop
+
+**[CareLoop →](https://github.com/krishnakm143/careloop)** is a self-hostable, *persistent* healthcare agent platform on LangGraph, Postgres + pgvector and MCP. Five domain agents (medication safety, clinical evidence, trial scouting, care coordination, documentation) work over synthetic FHIR records, remember each patient across weeks, and never send anything clinical to a patient until a clinician approves it.
+
+- Emergency symptoms are caught by deterministic rules *before* any model runs; every clinical claim carries a citation the output guard checks.
+- **0** cross-patient memory leaks in 132 probes · **1.0** emergent triage recall on its (author-written, tuned) set · about **170** abuse and negative tests, **483** tests in total against real Postgres.
+- Decision support for clinicians only, not a medical device. All patients are synthetic.
+
 ### 💬 Ask my AI agent about me
 
 **[Ask Udit →](https://github.com/krishnakm143/ask-udit)** answers recruiters' questions from a knowledge base of my real experience, checks a job description against my skills, and passes your message on.

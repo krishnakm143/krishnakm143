@@ -120,7 +120,7 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; display: flex; fl
 
   <section id="projects" aria-labelledby="projects-h">
     <header>
-      <div class="eyebrow">Open source · 12 repositories</div>
+      <div class="eyebrow">Open source · 13 repositories</div>
       <h2 id="projects-h">Projects</h2>
       <p class="lede">Each repo runs end to end offline, with tests, a Dockerfile and an evaluation script. Set a Groq or Anthropic API key and the LLM steps switch on. Metrics are measured on synthetic patients and data written for these projects.</p>
     </header>
@@ -162,6 +162,9 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; display: flex; fl
 <script>
 const GITHUB_USER = "krishnakm143";
 const PROJECTS = [
+  { repo: "careloop", name: "CareLoop", area: "Healthcare agents",
+    pitch: "Persistent healthcare agents on LangGraph, Postgres and MCP: five domain agents, per-patient memory, deterministic emergency rules and clinician approval before anything clinical reaches a patient.",
+    stack: ["LangGraph", "Postgres + pgvector", "MCP", "FHIR"], metric: ["0", "cross-patient memory leaks in 132 probes"] },
   { repo: "ask-udit", name: "Ask Udit", area: "AI agents",
     pitch: "My own AI agent: a LangGraph assistant that answers recruiters from a knowledge base of my real work, scores job-description fit and passes messages to me.",
     stack: ["LangGraph", "Tool calling", "SSE streaming", "Render"], metric: ["39/39", "eval cases incl. injection and salary deflection"] },
